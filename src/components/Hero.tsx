@@ -13,8 +13,10 @@ const Waves = () => {
     let w = 0, h = 0, visible = true, frame = 0, last = 0;
     const layers = [
       { color: "99,102,241", alpha: 0.7, amp: 0.3, len: 1.4, speed: 0.35, y: 0.5 },
-      { color: "96,165,250", alpha: 0.5, amp: 0.22, len: 2.1, speed: -0.45, y: 0.56 },
-      { color: "251,146,60", alpha: 0.28, amp: 0.14, len: 2.8, speed: 0.6, y: 0.62 },
+      { color: "96,165,250", alpha: 0.5, amp: 0.24, len: 2.1, speed: -0.45, y: 0.54 },
+      { color: "165,180,252", alpha: 0.38, amp: 0.2, len: 1.0, speed: 0.25, y: 0.46 },
+      { color: "99,102,241", alpha: 0.35, amp: 0.15, len: 3.2, speed: -0.6, y: 0.58 },
+      { color: "251,146,60", alpha: 0.28, amp: 0.14, len: 2.8, speed: 0.6, y: 0.52 },
     ];
     const draw = (time: number) => {
       const t = time / 1000;

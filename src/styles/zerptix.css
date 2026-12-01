@@ -90,7 +90,7 @@ body { overflow-x: hidden; }
 .nav.open .nav-toggle span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
 /* ---------- hero ---------- */
-.hero { position: relative; min-height: max(640px, 100svh); display: flex; align-items: center; padding: 112px 0 120px; isolation: isolate; overflow: hidden; overflow: clip; }
+.hero { position: relative; min-height: max(640px, 100svh); display: flex; align-items: center; padding: 112px 0 172px; isolation: isolate; overflow: hidden; overflow: clip; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden;
   background:
     radial-gradient(60% 55% at 78% 42%, rgba(79, 70, 229, .16), transparent 70%),
@@ -103,7 +103,7 @@ body { overflow-x: hidden; }
   background-size: 56px 56px; background-position: center;
   -webkit-mask-image: radial-gradient(75% 70% at 55% 40%, #000, transparent 80%); mask-image: radial-gradient(75% 70% at 55% 40%, #000, transparent 80%);
 }
-#waves { position: absolute; left: 0; bottom: 0; width: 100%; height: 96px; }
+#waves { position: absolute; left: 0; bottom: 24px; width: 100%; height: 132px; }
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 56px; align-items: center; }
 .hero-copy > * { animation: rise .8s var(--zx-ease) both; }
 .hero-copy > :nth-child(2) { animation-delay: .08s; }
@@ -378,7 +378,7 @@ body { overflow-x: hidden; }
 /* ---------- responsive ---------- */
 @media (max-width: 1020px) {
   .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 56px; text-align: center; }
-  .hero { padding-top: 120px; padding-bottom: 120px; }
+  .hero { padding-top: 120px; padding-bottom: 172px; }
   .lede { margin-inline: auto; }
   .call { text-align: left; }
   .stats { grid-template-columns: 1fr 1fr; }
@@ -411,7 +411,7 @@ body { overflow-x: hidden; }
 @media (max-width: 360px) { .brand-name { display: none; } }
 /* short laptop screens (e.g. 1366x768) keep the whole hero above the fold */
 @media (min-width: 1021px) and (max-height: 800px) {
-  .hero { min-height: 100svh; padding: 92px 0 108px; }
+  .hero { min-height: 100svh; padding: 92px 0 164px; }
   .hero h1 { font-size: clamp(2.4rem, 3.9vw, 3.35rem); margin: 18px 0; }
   .lede { margin-bottom: 26px; }
   .call { padding: 18px; }

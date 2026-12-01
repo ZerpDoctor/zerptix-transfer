@@ -58,7 +58,7 @@ export const Calculator = () => {
         </Reveal>
         <Reveal className="calc card">
           <div className="calc-inputs">
-            <Field id="calls" label="How many calls do you get per month?" value={calls} onChange={setCalls} max={500} step={5} />
+            <Field id="calls" label="How many calls do you get per month?" value={calls} onChange={setCalls} max={200} step={5} />
             <Field id="jobValue" label="Average job value" value={jobValue} onChange={setJobValue} max={20000} step={100} before="$" />
             <Field id="missRate" label="What % of calls do you estimate you're missing?" value={missRate} onChange={setMissRate} max={100} step={1} after="%" />
           </div>

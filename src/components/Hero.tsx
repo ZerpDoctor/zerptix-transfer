@@ -86,6 +86,19 @@ const Waves = () => {
   return <canvas ref={ref} id="waves" />;
 };
 
+/** True on phone-sized screens, where the call card is left out. */
+const usePhone = () => {
+  const query = "(max-width: 620px)";
+  const [phone, setPhone] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const list = window.matchMedia(query);
+    const update = () => setPhone(list.matches);
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, []);
+  return phone;
+};
+
 const route = [
   { label: "Answered", detail: "Answered in under 1 ring" },
   { label: "Classified", detail: "Burst Pipe · Kitchen" },
@@ -130,7 +143,9 @@ const CallCard = () => {
   );
 };
 
-export const Hero = () => (
+export const Hero = () => {
+  const phone = usePhone();
+  return (
   <section className="zx hero" id="top">
     <div className="hero-bg" aria-hidden="true">
       <div className="hero-grid" />
@@ -147,10 +162,13 @@ export const Hero = () => (
           <BookButton>Schedule Your Free Audit</BookButton>
         </div>
       </div>
-      <div className="call-stage" aria-hidden="true">
-        <CallCard />
-      </div>
+      {!phone && (
+        <div className="call-stage" aria-hidden="true">
+          <CallCard />
+        </div>
+      )}
     </div>
     <Waves />
   </section>
-);
+  );
+};

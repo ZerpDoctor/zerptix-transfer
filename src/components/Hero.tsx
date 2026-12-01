@@ -12,10 +12,9 @@ const Waves = () => {
     const still = prefersStill();
     let w = 0, h = 0, visible = true, frame = 0, last = 0;
     const layers = [
-      { color: "79,70,229", alpha: 0.55, amp: 0.2, len: 1.5, speed: 0.35, y: 0.6 },
-      { color: "96,165,250", alpha: 0.4, amp: 0.15, len: 2.2, speed: -0.5, y: 0.66 },
-      { color: "129,140,248", alpha: 0.28, amp: 0.24, len: 1.1, speed: 0.22, y: 0.55 },
-      { color: "251,146,60", alpha: 0.2, amp: 0.09, len: 3.1, speed: 0.7, y: 0.72 },
+      { color: "99,102,241", alpha: 0.7, amp: 0.3, len: 1.4, speed: 0.35, y: 0.5 },
+      { color: "96,165,250", alpha: 0.5, amp: 0.22, len: 2.1, speed: -0.45, y: 0.56 },
+      { color: "251,146,60", alpha: 0.28, amp: 0.14, len: 2.8, speed: 0.6, y: 0.62 },
     ];
     const draw = (time: number) => {
       const t = time / 1000;
@@ -27,21 +26,18 @@ const Waves = () => {
         g.addColorStop(1, `rgba(${l.color},0)`);
         ctx.strokeStyle = g;
         ctx.lineWidth = 1.4;
-        for (let k = 0; k < 3; k++) {
-          ctx.beginPath();
-          for (let x = 0; x <= w; x += 8) {
-            const u = x / w;
-            const y =
-              h * l.y + k * 7 +
-              Math.sin(Math.PI * u) * h * l.amp *
-                Math.sin(u * Math.PI * 2 * l.len + t * l.speed * 2 + k * 0.35) *
-                (0.75 + 0.25 * Math.sin(u * 9 - t * 0.8));
-            if (x) ctx.lineTo(x, y);
-            else ctx.moveTo(x, y);
-          }
-          ctx.globalAlpha = 1 - k * 0.3;
-          ctx.stroke();
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 8) {
+          const u = x / w;
+          const y =
+            h * l.y +
+            Math.sin(Math.PI * u) * h * l.amp *
+              Math.sin(u * Math.PI * 2 * l.len + t * l.speed * 2) *
+              (0.75 + 0.25 * Math.sin(u * 9 - t * 0.8));
+          if (x) ctx.lineTo(x, y);
+          else ctx.moveTo(x, y);
         }
+        ctx.stroke();
       });
       ctx.globalAlpha = 1;
     };
@@ -142,7 +138,7 @@ export const Hero = () => (
       <div className="hero-copy">
         <div className="pill"><span className="pulse-dot" />Real-Time Intake &amp; Dispatch</div>
         <h1>
-          Never miss an emergency restoration call again&#8209;{" "}
+          Never miss an emergency restoration call again&nbsp;&mdash;{" "}
           <span className="grad">Answered, Classified, and Routed, Every Time.</span>
         </h1>
         <p className="lede">No missed calls, no lost jobs - every emergency call handled 24/7 - no exceptions</p>
@@ -151,7 +147,6 @@ export const Hero = () => (
         </div>
       </div>
       <div className="call-stage" aria-hidden="true">
-        <div className="rings"><i /><i /><i /></div>
         <CallCard />
       </div>
     </div>

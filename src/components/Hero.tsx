@@ -134,7 +134,6 @@ export const Hero = () => (
   <section className="zx hero" id="top">
     <div className="hero-bg" aria-hidden="true">
       <div className="hero-grid" />
-      <Waves />
     </div>
     <div className="wrap hero-layout">
       <div className="hero-copy">
@@ -152,5 +151,6 @@ export const Hero = () => (
         <CallCard />
       </div>
     </div>
+    <Waves />
   </section>
 );
